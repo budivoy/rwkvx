@@ -1,0 +1,55 @@
+[project]
+name = "rwkvx"
+version = "0.1.0"
+description = "Collection of useful primitive to work with RWKV Language Model"
+readme = "README.md"
+authors = [{ name = "budivoy" }]
+license = { text = "Apache-2.0" }
+requires-python = "<4.0,>=3.13"
+dependencies = [
+    "toml<0.11,>=0.10.2",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit<5.0.0,>=4.2.0",
+    "pytest<9.0.0,>=8.3.2",
+    "pytest-cov<6.0.0,>=5.0.0",
+    "ruff<1.0.0,>=0.6.1",
+    "types-toml<0.11.0,>=0.10.8",
+    "mkdocs<2.0.0,>=1.6.0",
+    "mkdocs-material<10.0.0,>=9.5.31",
+    "mkdocstrings[python]<1.0.0,>=0.29.0",
+]
+
+[tool.pytest.ini_options]
+# Run tests inside "tests" folder and measure lines/branch coverage, output result to terminal
+testpaths = ["tests/"]
+addopts = "--cov=rwkvx --cov-branch --cov-report=term-missing"
+
+[tool.ruff]
+target-version = "py313"
+indent-width = 4
+line-length = 119
+
+[tool.ruff.lint]
+# By default, enable all the lint rules.
+# Add to the ignore list below if you don't want some rules.
+# If you need some ignores for certain modules, see tool.ruff.lint.per-file-ignores below.
+# For individual ignore cases, prefer inline `# noqa`s within the code.
+select = ["ALL"]
+ignore = ["ISC001", "COM812"]
+pydocstyle.convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101", # "Use of `assert` detected"
+    "ARG",  # "Unused function argument". Fixtures are often unused.
+]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+
+[tool.ruff.format]
+# Prefer single quotes over double quotes.
+quote-style = "single"
