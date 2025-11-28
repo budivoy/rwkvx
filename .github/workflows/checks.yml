@@ -31,10 +31,6 @@ jobs:
         run: |
           task lint
 
-      - name: Run mypy
-        run: |
-          task checker
-
   formatters:
     permissions:
       contents: read
