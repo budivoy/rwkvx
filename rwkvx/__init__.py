@@ -6,5 +6,8 @@ It includes the primary modules and functions for the project.
 from .__about__ import (
     __version__,
 )
+from .conversation import (
+    Message,
+)
 
-__all__ = ['__version__']
+__all__ = ['Message', '__version__']
